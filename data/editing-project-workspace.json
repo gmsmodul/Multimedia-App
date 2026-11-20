@@ -1,0 +1,1318 @@
+{
+  "crew": [
+    {
+      "id": "crew-laras",
+      "name": "Laras Wijaya",
+      "initials": "LW",
+      "role": "Admin Project & Client Intake",
+      "accessRole": "admin_project",
+      "division": "Operasional",
+      "maxWeeklyHours": 40,
+      "avatarBg": "bg-[#F0EFFC]",
+      "avatarText": "text-[#3F3B99]",
+      "email": "laras.wijaya@servomedia.id"
+    },
+    {
+      "id": "crew-raka",
+      "name": "Raka Pratama",
+      "initials": "RP",
+      "role": "Video Production Manager",
+      "accessRole": "video_manager",
+      "division": "Shooting",
+      "maxWeeklyHours": 40,
+      "avatarBg": "bg-[#FEF1F5]",
+      "avatarText": "text-[#9D113C]",
+      "email": "raka.pratama@servomedia.id"
+    },
+    {
+      "id": "crew-bima",
+      "name": "Bima Santoso",
+      "initials": "BS",
+      "role": "Technical Support Manager",
+      "accessRole": "tech_manager",
+      "division": "Installasi",
+      "maxWeeklyHours": 40,
+      "avatarBg": "bg-[#E0F2FE]",
+      "avatarText": "text-[#0369A1]",
+      "email": "bima.santoso@servomedia.id"
+    },
+    {
+      "id": "crew-nadia",
+      "name": "Nadia Putri",
+      "initials": "NP",
+      "role": "Lead Video Editor",
+      "accessRole": "crew",
+      "division": "Editing",
+      "maxWeeklyHours": 38,
+      "avatarBg": "bg-[#F0EFFC]",
+      "avatarText": "text-[#3F3B99]",
+      "email": "nadia.putri@servomedia.id"
+    },
+    {
+      "id": "crew-dimas",
+      "name": "Dimas Arya",
+      "initials": "DA",
+      "role": "Spesialis Installasi & AV",
+      "accessRole": "crew",
+      "division": "Installasi",
+      "maxWeeklyHours": 40,
+      "avatarBg": "bg-[#E0F2FE]",
+      "avatarText": "text-[#0369A1]",
+      "email": "dimas.arya@servomedia.id"
+    },
+    {
+      "id": "crew-sinta",
+      "name": "Sinta Dewi",
+      "initials": "SD",
+      "role": "Videografer & Drone",
+      "accessRole": "crew",
+      "division": "Shooting",
+      "maxWeeklyHours": 36,
+      "avatarBg": "bg-[#FFF5E6]",
+      "avatarText": "text-[#8C5811]",
+      "email": "sinta.dewi@servomedia.id"
+    },
+    {
+      "id": "crew-bagas",
+      "name": "Bagas Mahendra",
+      "initials": "BM",
+      "role": "Teknisi Installasi & Audio",
+      "accessRole": "crew",
+      "division": "Installasi",
+      "maxWeeklyHours": 40,
+      "avatarBg": "bg-[#FFECEB]",
+      "avatarText": "text-[#942922]",
+      "email": "bagas.mahendra@servomedia.id"
+    }
+  ],
+  "workItems": [
+    {
+      "id": "wi-109",
+      "code": "PRJ-209",
+      "title": "Shooting Iklan Peluncuran Produk EcoDrive EV",
+      "description": "Brief klien: 1 video hero 60 detik + 3 cutdown 15 detik, lokasi outdoor & studio showroom, termasuk talent internal klien.",
+      "category": "project",
+      "discipline": "Shooting",
+      "priority": "Tinggi",
+      "difficulty": "Kompleks",
+      "estimatedHours": 14,
+      "loggedSeconds": 0,
+      "assigneeId": "crew-raka",
+      "kanbanStage": "backlog",
+      "status": "Belum Mulai",
+      "startDate": "2026-11-20",
+      "dueDate": "2026-11-25",
+      "dueTime": "17:00",
+      "location": "Showroom EcoDrive BSD & Studio Utama",
+      "progress": 0,
+      "checklist": [
+        {
+          "id": "c29",
+          "text": "Brief kreatif & referensi warna dari klien lengkap",
+          "done": true
+        },
+        {
+          "id": "c30",
+          "text": "Persetujuan jadwal & crew oleh Video Production Manager",
+          "done": false
+        }
+      ],
+      "requestNo": "REQ-209",
+      "coordinatorDepartment": "Marketing",
+      "clientName": "PT Astra EcoDrive Indonesia",
+      "clientPhone": "081288901122",
+      "clientContact": "Andi Kurniawan (Brand Manager · 081288901122)",
+      "receivedDate": "2026-11-18",
+      "shootingDate": "2026-11-21",
+      "shootingStartTime": "08:30",
+      "shootingEndTime": "16:30",
+      "calendarCoordination": true,
+      "projectStatus": "Waiting List",
+      "changeNotes": "Brief awal diterima; talent internal klien tersedia di Showroom BSD.",
+      "workflowStage": "pending_review",
+      "routedManager": "video_production",
+      "createdByAdminId": "crew-laras",
+      "createdAt": "2026-11-18T08:15:00.000Z",
+      "updatedAt": "2026-11-18T08:15:00.000Z",
+      "assigneeIds": [
+        "crew-raka"
+      ]
+    },
+    {
+      "id": "wi-110",
+      "code": "PRJ-210",
+      "title": "Installasi Videowall LED 4x2m & Audio Conference Ballroom",
+      "description": "Pemasangan LED pitch P2.5 ukuran 4x2 meter, processor Novastar, 4 wireless mic konferensi, serta integrasi switcher Zoom Room.",
+      "category": "project",
+      "discipline": "Installasi",
+      "priority": "Mendesak",
+      "difficulty": "Kompleks",
+      "estimatedHours": 18,
+      "loggedSeconds": 0,
+      "assigneeId": "crew-bima",
+      "kanbanStage": "backlog",
+      "status": "Belum Mulai",
+      "startDate": "2026-11-20",
+      "dueDate": "2026-11-23",
+      "dueTime": "16:00",
+      "location": "Ballroom Hotel Grand Nusantara",
+      "progress": 0,
+      "checklist": [
+        {
+          "id": "c31",
+          "text": "Denah ruangan & spesifikasi listrik dari klien terlampir",
+          "done": true
+        },
+        {
+          "id": "c32",
+          "text": "Review teknis & penugasan crew oleh Technical Support Manager",
+          "done": false
+        }
+      ],
+      "requestNo": "REQ-210",
+      "coordinatorDepartment": "Event Ops",
+      "clientName": "Hotel Grand Nusantara Jakarta",
+      "clientPhone": "081122349901",
+      "clientContact": "Ibu Ratna Sari (Event Ops · 081122349901)",
+      "receivedDate": "2026-11-18",
+      "calendarCoordination": true,
+      "projectStatus": "Waiting List",
+      "changeNotes": "Loading dock ballroom dibuka mulai pukul 07:00 WIB.",
+      "workflowStage": "pending_review",
+      "routedManager": "technical_support",
+      "createdByAdminId": "crew-laras",
+      "createdAt": "2026-11-18T09:10:00.000Z",
+      "updatedAt": "2026-11-18T09:10:00.000Z",
+      "assigneeIds": [
+        "crew-bima"
+      ]
+    },
+    {
+      "id": "wi-108",
+      "code": "PRJ-208",
+      "title": "Editing Video Recap Rakernas & Highlight Direksi",
+      "description": "Klien meminta rangkuman acara 3 menit dan 5 klip testimoni singkat untuk LinkedIn.",
+      "category": "project",
+      "discipline": "Editing",
+      "priority": "Tinggi",
+      "difficulty": "Menengah",
+      "estimatedHours": 12,
+      "loggedSeconds": 0,
+      "assigneeId": "crew-laras",
+      "kanbanStage": "backlog",
+      "status": "Belum Mulai",
+      "startDate": "2026-11-21",
+      "dueDate": "2026-11-26",
+      "dueTime": "17:00",
+      "location": "Suite Editing 1",
+      "progress": 0,
+      "checklist": [
+        {
+          "id": "c27",
+          "text": "Lengkapi tautan raw footage & panduan logo brand klien",
+          "done": false
+        }
+      ],
+      "requestNo": "REQ-208",
+      "coordinatorDepartment": "Corporate Comm",
+      "clientName": "PT Bank Nusantara Syariah",
+      "clientPhone": "081377614402",
+      "clientContact": "Hendra Wijaya (CorpComm · 081377614402)",
+      "receivedDate": "2026-11-17",
+      "calendarCoordination": false,
+      "projectStatus": "Revision",
+      "changeNotes": "Menunggu konfirmasi rasio aspek output 16:9 / 9:16 dari klien.",
+      "workflowStage": "revision_admin",
+      "routedManager": "video_production",
+      "createdByAdminId": "crew-laras",
+      "revisionNote": "Tautan Google Drive raw footage multi-cam belum dilampirkan dan rasio aspek output (16:9 / 9:16) belum dikonfirmasi ke klien. Mohon lengkapi dulu.",
+      "createdAt": "2026-11-17T13:00:00.000Z",
+      "updatedAt": "2026-11-18T07:40:00.000Z",
+      "assigneeIds": [
+        "crew-laras"
+      ]
+    },
+    {
+      "id": "wi-101",
+      "code": "PRJ-201",
+      "title": "Company Profile Video — Kampanye Akhir Tahun",
+      "description": "Pengambilan gambar 2 hari di kantor pusat & studio utama menggunakan Sony FX6 + gimbal + lighting Aputure.",
+      "category": "project",
+      "discipline": "Shooting",
+      "priority": "Mendesak",
+      "difficulty": "Kompleks",
+      "estimatedHours": 16,
+      "loggedSeconds": 44428,
+      "assigneeId": "crew-sinta",
+      "assigneeIds": [
+        "crew-sinta",
+        "crew-bagas"
+      ],
+      "kanbanStage": "production",
+      "status": "Sedang Dikerjakan",
+      "startDate": "2026-11-16",
+      "dueDate": "2026-11-19",
+      "dueTime": "17:00",
+      "location": "Studio Utama & Lantai 4",
+      "progress": 72,
+      "checklist": [
+        {
+          "id": "c1",
+          "text": "Shot list & storyboard disetujui produser",
+          "done": true
+        },
+        {
+          "id": "c2",
+          "text": "Setup lighting & wawancara eksekutif",
+          "done": true
+        },
+        {
+          "id": "c3",
+          "text": "B-roll operasional & drone exterior",
+          "done": false
+        },
+        {
+          "id": "c4",
+          "text": "Backup kartu memori ke NAS Raid-1",
+          "done": false
+        }
+      ],
+      "requestNo": "REQ-201",
+      "coordinatorDepartment": "Brand & Marketing",
+      "clientName": "PT Sinar Global Logistik",
+      "clientPhone": "081219405510",
+      "clientContact": "Dian Pramesti (Head of Brand)",
+      "receivedDate": "2026-11-12",
+      "shootingDate": "2026-11-18",
+      "shootingStartTime": "09:00",
+      "shootingEndTime": "17:00",
+      "calendarCoordination": true,
+      "projectStatus": "On Progress",
+      "changeNotes": "Wawancara direksi dipindah ke Lantai 4 sesi pagi.",
+      "workflowStage": "in_execution",
+      "routedManager": "video_production",
+      "createdByAdminId": "crew-laras",
+      "approvedByManagerId": "crew-raka",
+      "createdAt": "2026-11-12T08:30:00.000Z",
+      "updatedAt": "2026-11-20T06:10:57.009Z",
+      "approvedAt": "2026-11-12T09:00:00.000Z",
+      "assignmentHistory": [
+        {
+          "id": "ah-seed-101",
+          "type": "assigned",
+          "fromCrewIds": [],
+          "toCrewIds": [
+            "crew-sinta",
+            "crew-bagas"
+          ],
+          "actorCrewId": "crew-raka",
+          "note": "Ditugaskan secara kolaborasi ke Sinta Dewi & Bagas Mahendra",
+          "createdAt": "2026-11-16T08:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "wi-102",
+      "code": "PRJ-202",
+      "title": "Editing Highlight Acara Annual Summit (Multi-Cam)",
+      "description": "Sinkronisasi 4 kamera 4K, pemotongan highlight 3 menit, sound design, dan subtitel bilingual.",
+      "category": "project",
+      "discipline": "Editing",
+      "priority": "Mendesak",
+      "difficulty": "Kritis",
+      "estimatedHours": 20,
+      "loggedSeconds": 58083,
+      "assigneeId": "crew-nadia",
+      "kanbanStage": "production",
+      "status": "Sedang Dikerjakan",
+      "startDate": "2026-11-15",
+      "dueDate": "2026-11-19",
+      "dueTime": "18:00",
+      "location": "Suite Editing 1",
+      "progress": 78,
+      "checklist": [
+        {
+          "id": "c5",
+          "text": "Ingest proxy 4K & multicam sync",
+          "done": true
+        },
+        {
+          "id": "c6",
+          "text": "Rough cut & pemilihan musik berlisensi",
+          "done": true
+        },
+        {
+          "id": "c7",
+          "text": "Fine cut & transisi ritmis",
+          "done": true
+        },
+        {
+          "id": "c8",
+          "text": "Export Master ProRes & H.264 sosial media",
+          "done": false
+        }
+      ],
+      "requestNo": "REQ-202",
+      "coordinatorDepartment": "Event & Program",
+      "clientName": "Asosiasi Fintech Indonesia",
+      "clientPhone": "081590223344",
+      "clientContact": "Kevin Hartono (Program Lead)",
+      "receivedDate": "2026-11-13",
+      "calendarCoordination": true,
+      "projectStatus": "On Progress",
+      "changeNotes": "Tambahan subtitel bilingual ID/EN atas permintaan panitia.",
+      "workflowStage": "in_execution",
+      "routedManager": "video_production",
+      "createdByAdminId": "crew-laras",
+      "approvedByManagerId": "crew-raka",
+      "createdAt": "2026-11-13T09:00:00.000Z",
+      "updatedAt": "2026-11-20T06:10:32.378Z",
+      "assigneeIds": [
+        "crew-nadia"
+      ],
+      "approvedAt": "2026-11-13T09:00:00.000Z",
+      "assignmentHistory": [
+        {
+          "id": "ah-seed-102",
+          "type": "reassigned",
+          "fromCrewIds": [
+            "crew-sinta"
+          ],
+          "toCrewIds": [
+            "crew-nadia"
+          ],
+          "actorCrewId": "crew-raka",
+          "note": "Dilanjutkan dari Sinta Dewi (ingest raw) ke Nadia Putri (editing multi-cam)",
+          "createdAt": "2026-11-16T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "wi-104",
+      "code": "PRJ-204",
+      "title": "Shooting Konten Reels & TikTok Produk Batch Nov-3",
+      "description": "Produksi 6 video pendek vertikal dengan konsep transisi cepat & pencahayaan studio produk.",
+      "category": "project",
+      "discipline": "Shooting",
+      "priority": "Tinggi",
+      "difficulty": "Menengah",
+      "estimatedHours": 12,
+      "loggedSeconds": 10800,
+      "assigneeId": "crew-sinta",
+      "kanbanStage": "preprod",
+      "status": "Sedang Dikerjakan",
+      "startDate": "2026-11-19",
+      "dueDate": "2026-11-22",
+      "dueTime": "15:00",
+      "location": "Studio Mini B",
+      "progress": 30,
+      "checklist": [
+        {
+          "id": "c12",
+          "text": "Konfirmasi talent & properti produk",
+          "done": true
+        },
+        {
+          "id": "c13",
+          "text": "Draft script & daftar hook 3 detik",
+          "done": false
+        },
+        {
+          "id": "c14",
+          "text": "Pengambilan gambar 6 skenario",
+          "done": false
+        }
+      ],
+      "requestNo": "REQ-204",
+      "coordinatorDepartment": "Social Media",
+      "clientName": "Kopi Kenangan Nusantara",
+      "clientPhone": "081808441230",
+      "clientContact": "Mila Kusuma (Social Media Lead)",
+      "receivedDate": "2026-11-15",
+      "shootingDate": "2026-11-19",
+      "shootingStartTime": "10:00",
+      "shootingEndTime": "15:00",
+      "calendarCoordination": true,
+      "projectStatus": "On Progress",
+      "changeNotes": "Produk batch baru dikirim ke Studio Mini B pukul 09:30.",
+      "workflowStage": "in_execution",
+      "routedManager": "video_production",
+      "createdByAdminId": "crew-laras",
+      "approvedByManagerId": "crew-raka",
+      "createdAt": "2026-11-15T11:00:00.000Z",
+      "updatedAt": "2026-11-18T07:50:00.000Z",
+      "assigneeIds": [
+        "crew-sinta"
+      ],
+      "approvedAt": "2026-11-15T09:00:00.000Z"
+    },
+    {
+      "id": "wi-105",
+      "code": "PRJ-205",
+      "title": "Editing Dokumenter Mini Testimoni Klien Enterprise",
+      "description": "Pengeditan narasi dokumenter 5 menit, pembersihan noise wawancara, dan grafis data kunci.",
+      "category": "project",
+      "discipline": "Editing",
+      "priority": "Tinggi",
+      "difficulty": "Kompleks",
+      "estimatedHours": 14,
+      "loggedSeconds": 16200,
+      "assigneeId": "crew-nadia",
+      "kanbanStage": "preprod",
+      "status": "Sedang Dikerjakan",
+      "startDate": "2026-11-18",
+      "dueDate": "2026-11-24",
+      "dueTime": "17:00",
+      "location": "Suite Editing 1",
+      "progress": 25,
+      "checklist": [
+        {
+          "id": "c15",
+          "text": "Transkrip & seleksi kutipan inti",
+          "done": true
+        },
+        {
+          "id": "c16",
+          "text": "Struktur alur cerita & B-roll",
+          "done": false
+        },
+        {
+          "id": "c17",
+          "text": "Final render & QC audio",
+          "done": false
+        }
+      ],
+      "requestNo": "REQ-205",
+      "coordinatorDepartment": "Marketing",
+      "clientName": "PT CloudNet Infrastruktur",
+      "clientPhone": "081299018876",
+      "clientContact": "Budi Santosa (VP Marketing)",
+      "receivedDate": "2026-11-16",
+      "calendarCoordination": true,
+      "projectStatus": "On Progress",
+      "changeNotes": "Grafis metrik uptime 99.98% wajib ditampilkan di menit ke-2.",
+      "workflowStage": "in_execution",
+      "routedManager": "video_production",
+      "createdByAdminId": "crew-laras",
+      "approvedByManagerId": "crew-raka",
+      "createdAt": "2026-11-16T09:00:00.000Z",
+      "updatedAt": "2026-11-18T11:00:00.000Z",
+      "assigneeIds": [
+        "crew-nadia"
+      ],
+      "approvedAt": "2026-11-16T09:00:00.000Z"
+    },
+    {
+      "id": "wi-106",
+      "code": "PRJ-206",
+      "title": "Installasi Sistem Multi-Cam & Panel Akustik Studio Podcast v2",
+      "description": "Pemasangan bracket kamera PTZ, jalur kabel SDI permanen, mixer audio digital, serta peredam akustik dinding.",
+      "category": "project",
+      "discipline": "Installasi",
+      "priority": "Sedang",
+      "difficulty": "Kompleks",
+      "estimatedHours": 16,
+      "loggedSeconds": 7200,
+      "assigneeId": "crew-dimas",
+      "assigneeIds": [
+        "crew-dimas",
+        "crew-bagas"
+      ],
+      "kanbanStage": "backlog",
+      "status": "Belum Mulai",
+      "startDate": "2026-11-21",
+      "dueDate": "2026-11-27",
+      "dueTime": "17:00",
+      "location": "Studio Podcast Lantai 3",
+      "progress": 15,
+      "checklist": [
+        {
+          "id": "c18",
+          "text": "Pemasangan panel akustik & jalur kabel SDI",
+          "done": false
+        },
+        {
+          "id": "c19",
+          "text": "Instalasi 3 kamera PTZ & switcher ATEM",
+          "done": false
+        },
+        {
+          "id": "c20",
+          "text": "Kalibrasi audio & uji siaran langsung",
+          "done": false
+        }
+      ],
+      "requestNo": "REQ-206",
+      "coordinatorDepartment": "Studio Ops",
+      "clientName": "Media Suara Kreatif",
+      "clientPhone": "081766509912",
+      "clientContact": "Reza Pahlevi (Studio Director)",
+      "receivedDate": "2026-11-17",
+      "calendarCoordination": true,
+      "projectStatus": "On Progress",
+      "changeNotes": "Koordinasi jalur kabel SDI dengan teknisi gedung lantai 3.",
+      "workflowStage": "in_execution",
+      "routedManager": "technical_support",
+      "createdByAdminId": "crew-laras",
+      "approvedByManagerId": "crew-bima",
+      "createdAt": "2026-11-17T10:00:00.000Z",
+      "updatedAt": "2026-11-17T10:00:00.000Z",
+      "approvedAt": "2026-11-17T09:00:00.000Z"
+    },
+    {
+      "id": "wi-103",
+      "code": "PRJ-203",
+      "title": "Installasi LED Videotron & Rigging Lighting Panggung Utama",
+      "description": "Pemasangan panel LED P2.9, kalibrasi Novastar processor, dan rigging lampu Fresnel untuk acara Annual Summit.",
+      "category": "project",
+      "discipline": "Installasi",
+      "priority": "Tinggi",
+      "difficulty": "Kompleks",
+      "estimatedHours": 10,
+      "loggedSeconds": 34200,
+      "assigneeId": "crew-dimas",
+      "assigneeIds": [
+        "crew-dimas",
+        "crew-bagas"
+      ],
+      "kanbanStage": "review",
+      "status": "Review",
+      "startDate": "2026-11-16",
+      "dueDate": "2026-11-20",
+      "dueTime": "16:00",
+      "location": "Hall Auditorium Utama",
+      "progress": 100,
+      "checklist": [
+        {
+          "id": "c9",
+          "text": "Pemasangan rangka truss & panel LED P2.9",
+          "done": true
+        },
+        {
+          "id": "c10",
+          "text": "Kalibrasi warna & sinyal video SDI/HDMI",
+          "done": true
+        },
+        {
+          "id": "c11",
+          "text": "Uji beban penuh & serah terima teknis",
+          "done": true
+        }
+      ],
+      "requestNo": "REQ-203",
+      "coordinatorDepartment": "Event & Program",
+      "clientName": "Asosiasi Fintech Indonesia",
+      "clientPhone": "081590223344",
+      "clientContact": "Kevin Hartono (Program Lead)",
+      "receivedDate": "2026-11-14",
+      "calendarCoordination": true,
+      "projectStatus": "Review",
+      "changeNotes": "Uji beban 4 jam selesai; siap serah terima ke panitia.",
+      "workflowStage": "pending_handover",
+      "routedManager": "technical_support",
+      "createdByAdminId": "crew-laras",
+      "approvedByManagerId": "crew-bima",
+      "handoverNote": "Seluruh panel LED P2.9 dan kalibrasi Novastar sudah lulus uji 4 jam tanpa dead pixel. Berita acara uji teknis siap diserahkan ke klien.",
+      "createdAt": "2026-11-14T08:00:00.000Z",
+      "updatedAt": "2026-11-18T10:40:00.000Z",
+      "approvedAt": "2026-11-14T09:00:00.000Z",
+      "assignmentHistory": [
+        {
+          "id": "ah-seed-103",
+          "type": "assigned",
+          "fromCrewIds": [],
+          "toCrewIds": [
+            "crew-dimas",
+            "crew-bagas"
+          ],
+          "actorCrewId": "crew-hendra",
+          "note": "Ditugaskan secara kolaborasi ke Dimas Arya & Bagas Mahendra",
+          "createdAt": "2026-11-16T09:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "wi-107",
+      "code": "PRJ-207",
+      "title": "Shooting Wawancara Pelatihan Internal Divisi",
+      "description": "Pengambilan video materi onboarding 2 sesi dengan teleprompter & mic lavalier ganda.",
+      "category": "project",
+      "discipline": "Shooting",
+      "priority": "Sedang",
+      "difficulty": "Mudah",
+      "estimatedHours": 8,
+      "loggedSeconds": 27600,
+      "assigneeId": "crew-sinta",
+      "kanbanStage": "done",
+      "status": "Selesai",
+      "startDate": "2026-11-13",
+      "dueDate": "2026-11-15",
+      "dueTime": "16:00",
+      "location": "Ruang Studio B",
+      "progress": 100,
+      "checklist": [
+        {
+          "id": "c21",
+          "text": "Setup teleprompter & audio",
+          "done": true
+        },
+        {
+          "id": "c22",
+          "text": "Rekam sesi 1 & 2",
+          "done": true
+        },
+        {
+          "id": "c23",
+          "text": "Serahkan master video ke klien",
+          "done": true
+        }
+      ],
+      "requestNo": "REQ-207",
+      "coordinatorDepartment": "Learning & Dev",
+      "clientName": "PT Telkom Corporate University",
+      "clientPhone": "081188203411",
+      "clientContact": "Ibu Sari Dewi (L&D Lead)",
+      "receivedDate": "2026-11-11",
+      "shootingDate": "2026-11-14",
+      "shootingStartTime": "09:00",
+      "shootingEndTime": "14:00",
+      "calendarCoordination": true,
+      "projectStatus": "Completed",
+      "changeNotes": "Master video 4K disetujui tanpa revisi tambahan.",
+      "workflowStage": "delivered_client",
+      "routedManager": "video_production",
+      "createdByAdminId": "crew-laras",
+      "approvedByManagerId": "crew-raka",
+      "handoverNote": "Master 4K & link unduhan Drive telah diserahkan dan dikonfirmasi diterima oleh klien.",
+      "deliveredToClientAt": "2026-11-15T15:30:00.000Z",
+      "createdAt": "2026-11-11T08:00:00.000Z",
+      "updatedAt": "2026-11-15T15:30:00.000Z",
+      "completedAt": "2026-11-15T15:30:00.000Z",
+      "assigneeIds": [
+        "crew-sinta"
+      ],
+      "approvedAt": "2026-11-11T09:00:00.000Z"
+    },
+    {
+      "id": "wi-201",
+      "code": "RTN-011",
+      "title": "Backup & Verifikasi Arsip Footage NAS Mingguan",
+      "description": "Sinkronisasi raw footage 4K dari SSD produksi ke NAS utama serta verifikasi checksum arsip.",
+      "category": "routine",
+      "priority": "Tinggi",
+      "difficulty": "Mudah",
+      "estimatedHours": 4,
+      "loggedSeconds": 8100,
+      "assigneeId": "crew-bagas",
+      "kanbanStage": "production",
+      "status": "Sedang Dikerjakan",
+      "startDate": "2026-11-18",
+      "dueDate": "2026-11-19",
+      "dueTime": "12:00",
+      "location": "Ruang Server & Storage",
+      "recurrence": "Mingguan",
+      "progress": 60,
+      "checklist": [
+        {
+          "id": "r1",
+          "text": "Cek kapasitas kosong NAS (>20%)",
+          "done": true
+        },
+        {
+          "id": "r2",
+          "text": "Salin folder proyek minggu ini",
+          "done": true
+        },
+        {
+          "id": "r3",
+          "text": "Verifikasi integritas file proxy",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-11-16T08:00:00.000Z",
+      "updatedAt": "2026-11-18T09:00:00.000Z",
+      "assigneeIds": [
+        "crew-bagas"
+      ]
+    },
+    {
+      "id": "wi-202",
+      "code": "RTN-012",
+      "title": "Maintenance Lensa, Sensor Kamera & Kalibrasi Gimbal",
+      "description": "Pembersihan rutin body kamera FX6/A7SIII, pengecekan baterai V-Mount, dan kalibrasi motor gimbal.",
+      "category": "routine",
+      "priority": "Sedang",
+      "difficulty": "Mudah",
+      "estimatedHours": 5,
+      "loggedSeconds": 7200,
+      "assigneeId": "crew-sinta",
+      "kanbanStage": "preprod",
+      "status": "Sedang Dikerjakan",
+      "startDate": "2026-11-18",
+      "dueDate": "2026-11-20",
+      "dueTime": "14:00",
+      "location": "Gudang Gear Multimedia",
+      "recurrence": "Mingguan",
+      "progress": 40,
+      "checklist": [
+        {
+          "id": "r4",
+          "text": "Pembersihan optik lensa 24-70 & 70-200",
+          "done": true
+        },
+        {
+          "id": "r5",
+          "text": "Full-charge 8 unit baterai V-Mount",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-11-16T08:00:00.000Z",
+      "updatedAt": "2026-11-18T08:00:00.000Z",
+      "assigneeIds": [
+        "crew-sinta"
+      ]
+    },
+    {
+      "id": "wi-203",
+      "code": "RTN-013",
+      "title": "Kurasi Bank Aset B-Roll, Template Lower-Third & LUT",
+      "description": "Penataan folder preset Premiere/DaVinci serta penamaan standar aset grafis agar mudah dipakai seluruh kru.",
+      "category": "routine",
+      "priority": "Sedang",
+      "difficulty": "Mudah",
+      "estimatedHours": 5,
+      "loggedSeconds": 5400,
+      "assigneeId": "crew-nadia",
+      "kanbanStage": "production",
+      "status": "Sedang Dikerjakan",
+      "startDate": "2026-11-17",
+      "dueDate": "2026-11-21",
+      "dueTime": "16:00",
+      "location": "Server Aset Kreatif",
+      "recurrence": "Mingguan",
+      "progress": 35,
+      "checklist": [
+        {
+          "id": "r6",
+          "text": "Tagging klip B-Roll kantor terbaru",
+          "done": true
+        },
+        {
+          "id": "r7",
+          "text": "Perbarui template mogrt Q4",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-11-15T09:00:00.000Z",
+      "updatedAt": "2026-11-18T07:30:00.000Z",
+      "assigneeIds": [
+        "crew-nadia"
+      ]
+    },
+    {
+      "id": "wi-204",
+      "code": "RTN-014",
+      "title": "Pengecekan Audio Studio & Firmware Mic Wireless",
+      "description": "Uji noise floor ruang rekaman podcast dan sinkronisasi frekuensi sistem wireless lavalier.",
+      "category": "routine",
+      "priority": "Rendah",
+      "difficulty": "Mudah",
+      "estimatedHours": 3,
+      "loggedSeconds": 10800,
+      "assigneeId": "crew-bagas",
+      "kanbanStage": "done",
+      "status": "Selesai",
+      "startDate": "2026-11-16",
+      "dueDate": "2026-11-17",
+      "dueTime": "11:00",
+      "location": "Studio Podcast",
+      "recurrence": "Mingguan",
+      "progress": 100,
+      "checklist": [
+        {
+          "id": "r8",
+          "text": "Uji gain preamp & kabel XLR",
+          "done": true
+        },
+        {
+          "id": "r9",
+          "text": "Ganti baterai cadangan transmitter",
+          "done": true
+        }
+      ],
+      "createdAt": "2026-11-14T08:00:00.000Z",
+      "updatedAt": "2026-11-17T10:30:00.000Z",
+      "completedAt": "2026-11-17T10:30:00.000Z",
+      "assigneeIds": [
+        "crew-bagas"
+      ]
+    },
+    {
+      "id": "wi-301",
+      "code": "FLX-031",
+      "title": "Support Teknis Livestream Townhall Divisi",
+      "description": "Setup OBS/vMix switcher, pengecekan bitrate internet, dan dukungan kamera dadakan untuk sesi Townhall.",
+      "category": "flexible",
+      "priority": "Mendesak",
+      "difficulty": "Menengah",
+      "estimatedHours": 6,
+      "loggedSeconds": 9000,
+      "assigneeId": "crew-bagas",
+      "kanbanStage": "production",
+      "status": "Sedang Dikerjakan",
+      "startDate": "2026-11-18",
+      "dueDate": "2026-11-18",
+      "dueTime": "16:30",
+      "location": "Auditorium Lantai 2",
+      "recurrence": "Sekali",
+      "progress": 55,
+      "checklist": [
+        {
+          "id": "f1",
+          "text": "Uji stream key & audio feed Zoom",
+          "done": true
+        },
+        {
+          "id": "f2",
+          "text": "Operasikan live switcher selama sesi",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-11-17T14:00:00.000Z",
+      "updatedAt": "2026-11-18T08:30:00.000Z",
+      "assigneeIds": [
+        "crew-bagas"
+      ]
+    },
+    {
+      "id": "wi-302",
+      "code": "FLX-032",
+      "title": "Dokumentasi Foto Kunjungan Mitra Strategis",
+      "description": "Pemotretan candid & foto grup formal untuk kebutuhan rilis pers dan LinkedIn perusahaan.",
+      "category": "flexible",
+      "priority": "Tinggi",
+      "difficulty": "Mudah",
+      "estimatedHours": 4,
+      "loggedSeconds": 0,
+      "assigneeId": "crew-sinta",
+      "kanbanStage": "preprod",
+      "status": "Belum Mulai",
+      "startDate": "2026-11-19",
+      "dueDate": "2026-11-19",
+      "dueTime": "13:00",
+      "location": "Ruang Rapat VIP",
+      "recurrence": "Sekali",
+      "progress": 0,
+      "checklist": [
+        {
+          "id": "f3",
+          "text": "Siapkan kamera stills & flash diffuser",
+          "done": false
+        },
+        {
+          "id": "f4",
+          "text": "Pilih 15 foto terbaik & kirim ke PR",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-11-18T07:00:00.000Z",
+      "updatedAt": "2026-11-18T07:00:00.000Z",
+      "assigneeIds": [
+        "crew-sinta"
+      ]
+    },
+    {
+      "id": "wi-303",
+      "code": "FLX-033",
+      "title": "Revisi Cepat Thumbnail YouTube & Cutdown Story",
+      "description": "Permintaan fleksibel tim marketing untuk mengganti judul visual thumbnail & rasio 9:16 video sebelumnya.",
+      "category": "flexible",
+      "priority": "Sedang",
+      "difficulty": "Mudah",
+      "estimatedHours": 4,
+      "loggedSeconds": 3600,
+      "assigneeId": "crew-nadia",
+      "kanbanStage": "production",
+      "status": "Sedang Dikerjakan",
+      "startDate": "2026-11-18",
+      "dueDate": "2026-11-20",
+      "dueTime": "12:00",
+      "location": "Suite Editing 1",
+      "recurrence": "Sekali",
+      "progress": 45,
+      "checklist": [
+        {
+          "id": "f5",
+          "text": "Export 3 opsi thumbnail kontras tinggi",
+          "done": true
+        },
+        {
+          "id": "f6",
+          "text": "Cutdown 30 detik format vertikal",
+          "done": false
+        }
+      ],
+      "createdAt": "2026-11-18T08:15:00.000Z",
+      "updatedAt": "2026-11-18T09:45:00.000Z",
+      "assigneeIds": [
+        "crew-nadia"
+      ]
+    }
+  ],
+  "activeTimers": [],
+  "timeLogs": [
+    {
+      "id": "log-1795155057009-54d",
+      "workItemId": "wi-101",
+      "crewId": "crew-sinta",
+      "startedAt": "2026-11-20T05:10:29.389Z",
+      "endedAt": "2026-11-20T06:10:57.009Z",
+      "durationSeconds": 3628,
+      "note": "Pengambilan B-roll lantai 4",
+      "source": "auto"
+    },
+    {
+      "id": "log-1795155032379-mf2",
+      "workItemId": "wi-102",
+      "crewId": "crew-nadia",
+      "startedAt": "2026-11-20T04:47:29.388Z",
+      "endedAt": "2026-11-20T06:10:32.378Z",
+      "durationSeconds": 4983,
+      "note": "Finalisasi cut ritmis & audio leveling",
+      "source": "auto"
+    },
+    {
+      "id": "log-1",
+      "workItemId": "wi-101",
+      "crewId": "crew-sinta",
+      "startedAt": "2026-11-17T02:00:00.000Z",
+      "endedAt": "2026-11-17T06:30:00.000Z",
+      "durationSeconds": 16200,
+      "note": "Shooting wawancara direksi sesi pagi (Kamera A & Drone)",
+      "source": "auto"
+    },
+    {
+      "id": "log-1b",
+      "workItemId": "wi-101",
+      "crewId": "crew-bagas",
+      "startedAt": "2026-11-17T02:00:00.000Z",
+      "endedAt": "2026-11-17T06:00:00.000Z",
+      "durationSeconds": 14400,
+      "note": "Setup audio boom, lighting wawancara & monitoring (kolaborasi)",
+      "source": "auto"
+    },
+    {
+      "id": "log-2",
+      "workItemId": "wi-102",
+      "crewId": "crew-nadia",
+      "startedAt": "2026-11-17T03:00:00.000Z",
+      "endedAt": "2026-11-17T08:15:00.000Z",
+      "durationSeconds": 18900,
+      "note": "Multicam sync 4 kamera & rough cut (lanjutan dari ingest)",
+      "source": "auto"
+    },
+    {
+      "id": "log-2-prev",
+      "workItemId": "wi-102",
+      "crewId": "crew-sinta",
+      "startedAt": "2026-11-16T02:00:00.000Z",
+      "endedAt": "2026-11-16T04:30:00.000Z",
+      "durationSeconds": 9000,
+      "note": "Ingest raw 4 kamera & seleksi footage awal sebelum dilanjutkan editor",
+      "source": "manual"
+    },
+    {
+      "id": "log-3",
+      "workItemId": "wi-103",
+      "crewId": "crew-dimas",
+      "startedAt": "2026-11-17T05:00:00.000Z",
+      "endedAt": "2026-11-17T09:00:00.000Z",
+      "durationSeconds": 14400,
+      "note": "Pemasangan truss & kalibrasi panel LED (09:00–13:00)",
+      "source": "manual"
+    },
+    {
+      "id": "log-3b",
+      "workItemId": "wi-103",
+      "crewId": "crew-bagas",
+      "startedAt": "2026-11-17T05:00:00.000Z",
+      "endedAt": "2026-11-17T08:30:00.000Z",
+      "durationSeconds": 12600,
+      "note": "Routing kabel audio mixer & uji sinyal lapangan (09:00–12:30)",
+      "source": "manual"
+    },
+    {
+      "id": "log-4",
+      "workItemId": "wi-201",
+      "crewId": "crew-bagas",
+      "startedAt": "2026-11-18T01:30:00.000Z",
+      "endedAt": "2026-11-18T03:45:00.000Z",
+      "durationSeconds": 8100,
+      "note": "Backup SSD produksi ke NAS",
+      "source": "auto"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "ntf-approval-210",
+      "type": "urgent",
+      "title": "Project Baru Masuk ke Technical Support Manager: PRJ-210",
+      "message": "Admin Project (Laras Wijaya) mengirim form Installasi dari Hotel Grand Nusantara. Menunggu review & penugasan Bima Santoso.",
+      "createdAt": "2026-11-20T05:19:29.389Z",
+      "read": false,
+      "workItemId": "wi-110",
+      "crewId": "crew-bima",
+      "targetPage": "approval_tech"
+    },
+    {
+      "id": "ntf-handover-103",
+      "type": "update",
+      "title": "Project Selesai dari Crew Menunggu Serah Terima: PRJ-203",
+      "message": "Dimas Arya telah menyelesaikan Installasi LED Videotron & mengembalikannya ke Technical Support Manager untuk diberikan ke klien.",
+      "createdAt": "2026-11-20T05:13:29.389Z",
+      "read": false,
+      "workItemId": "wi-103",
+      "crewId": "crew-bima",
+      "targetPage": "handover_tech"
+    },
+    {
+      "id": "ntf-overload-nadia",
+      "type": "overload",
+      "title": "Peringatan Overload Beban Kerja: Nadia Putri",
+      "message": "Total beban aktif Nadia Putri mencapai 43 jam dari batas kapasitas 38 jam/minggu (113%). Segera alihkan sebagian tugas.",
+      "createdAt": "2026-11-20T05:04:29.389Z",
+      "read": false,
+      "crewId": "crew-nadia",
+      "targetPage": "workload"
+    },
+    {
+      "id": "ntf-revision-108",
+      "type": "deadline",
+      "title": "Project Dikembalikan ke Admin Project: PRJ-208",
+      "message": "Video Production Manager mengembalikan PRJ-208 (PT Bank Nusantara Syariah) karena link raw footage & rasio output belum lengkap.",
+      "createdAt": "2026-11-20T04:41:29.389Z",
+      "read": false,
+      "workItemId": "wi-108",
+      "crewId": "crew-laras",
+      "targetPage": "intake"
+    },
+    {
+      "id": "ntf-report-oct",
+      "type": "report",
+      "title": "Laporan Otomatis Akhir Bulan Oktober 2026 Tersedia",
+      "message": "Rekap produktivitas tim, realisasi jam shooting/editing/installasi, tugas rutin, dan insiden overload bulan Oktober telah diarsipkan.",
+      "createdAt": "2026-10-31T10:00:00.000Z",
+      "read": true,
+      "targetPage": "analytics"
+    }
+  ],
+  "dashboardConfigs": {
+    "crew-laras": {
+      "crewId": "crew-laras",
+      "widgetOrder": [
+        "summary_strip",
+        "live_tracker",
+        "crew_workload",
+        "urgent_deadlines",
+        "today_schedule",
+        "weekly_productivity"
+      ],
+      "hiddenWidgets": [],
+      "density": "comfortable"
+    },
+    "crew-raka": {
+      "crewId": "crew-raka",
+      "widgetOrder": [
+        "summary_strip",
+        "live_tracker",
+        "crew_workload",
+        "urgent_deadlines",
+        "today_schedule",
+        "weekly_productivity"
+      ],
+      "hiddenWidgets": [],
+      "density": "comfortable"
+    },
+    "crew-bima": {
+      "crewId": "crew-bima",
+      "widgetOrder": [
+        "summary_strip",
+        "live_tracker",
+        "crew_workload",
+        "urgent_deadlines",
+        "today_schedule",
+        "weekly_productivity"
+      ],
+      "hiddenWidgets": [],
+      "density": "comfortable"
+    },
+    "crew-nadia": {
+      "crewId": "crew-nadia",
+      "widgetOrder": [
+        "summary_strip",
+        "live_tracker",
+        "crew_workload",
+        "urgent_deadlines",
+        "today_schedule",
+        "weekly_productivity"
+      ],
+      "hiddenWidgets": [],
+      "density": "comfortable"
+    },
+    "crew-dimas": {
+      "crewId": "crew-dimas",
+      "widgetOrder": [
+        "summary_strip",
+        "live_tracker",
+        "crew_workload",
+        "urgent_deadlines",
+        "today_schedule",
+        "weekly_productivity"
+      ],
+      "hiddenWidgets": [],
+      "density": "comfortable"
+    },
+    "crew-sinta": {
+      "crewId": "crew-sinta",
+      "widgetOrder": [
+        "summary_strip",
+        "live_tracker",
+        "crew_workload",
+        "urgent_deadlines",
+        "today_schedule",
+        "weekly_productivity"
+      ],
+      "hiddenWidgets": [],
+      "density": "comfortable"
+    },
+    "crew-bagas": {
+      "crewId": "crew-bagas",
+      "widgetOrder": [
+        "summary_strip",
+        "live_tracker",
+        "crew_workload",
+        "urgent_deadlines",
+        "today_schedule",
+        "weekly_productivity"
+      ],
+      "hiddenWidgets": [],
+      "density": "comfortable"
+    }
+  },
+  "monthlyReports": [
+    {
+      "id": "rep-2026-10",
+      "monthKey": "2026-10",
+      "monthLabel": "Oktober 2026",
+      "generatedAt": "2026-10-31T10:00:00.000Z",
+      "autoGenerated": true,
+      "totalProjectsCompleted": 11,
+      "totalRoutineCompleted": 18,
+      "totalFlexibleCompleted": 9,
+      "totalTrackedHours": 642.5,
+      "totalEstimatedHours": 660,
+      "onTimeRate": 92,
+      "overloadIncidents": 2,
+      "crewBreakdown": [
+        {
+          "crewId": "crew-nadia",
+          "crewName": "Nadia Putri",
+          "role": "Lead Video Editor",
+          "projectHours": 116,
+          "routineHours": 18,
+          "flexibleHours": 12,
+          "completedCount": 9,
+          "utilizationPct": 96
+        },
+        {
+          "crewId": "crew-dimas",
+          "crewName": "Dimas Arya",
+          "role": "Spesialis Installasi & AV",
+          "projectHours": 98,
+          "routineHours": 16,
+          "flexibleHours": 10,
+          "completedCount": 7,
+          "utilizationPct": 78
+        },
+        {
+          "crewId": "crew-sinta",
+          "crewName": "Sinta Dewi",
+          "role": "Videografer & Drone",
+          "projectHours": 102,
+          "routineHours": 16,
+          "flexibleHours": 16,
+          "completedCount": 8,
+          "utilizationPct": 86
+        },
+        {
+          "crewId": "crew-bagas",
+          "crewName": "Bagas Mahendra",
+          "role": "Teknisi Installasi & Audio",
+          "projectHours": 58,
+          "routineHours": 42,
+          "flexibleHours": 26,
+          "completedCount": 7,
+          "utilizationPct": 75
+        }
+      ]
+    }
+  ],
+  "autoReportSettings": {
+    "enabled": true,
+    "dayOfMonth": "last_day",
+    "runTime": "17:00",
+    "includeRoutineAndFlexible": true,
+    "lastRunAt": "2026-10-31T10:00:00.000Z"
+  },
+  "weeklyHistory": [
+    {
+      "weekLabel": "Minggu 1 (Okt)",
+      "plannedHours": 158,
+      "trackedHours": 152,
+      "completedProjects": 3,
+      "completedNonProject": 6
+    },
+    {
+      "weekLabel": "Minggu 2 (Okt)",
+      "plannedHours": 164,
+      "trackedHours": 161,
+      "completedProjects": 3,
+      "completedNonProject": 7
+    },
+    {
+      "weekLabel": "Minggu 3 (Okt)",
+      "plannedHours": 170,
+      "trackedHours": 166,
+      "completedProjects": 2,
+      "completedNonProject": 7
+    },
+    {
+      "weekLabel": "Minggu 4 (Okt)",
+      "plannedHours": 168,
+      "trackedHours": 163,
+      "completedProjects": 3,
+      "completedNonProject": 7
+    },
+    {
+      "weekLabel": "Minggu 1 (Nov)",
+      "plannedHours": 162,
+      "trackedHours": 159,
+      "completedProjects": 3,
+      "completedNonProject": 6
+    },
+    {
+      "weekLabel": "Minggu 2 (Nov)",
+      "plannedHours": 172,
+      "trackedHours": 168,
+      "completedProjects": 4,
+      "completedNonProject": 8
+    },
+    {
+      "weekLabel": "Minggu Ini",
+      "plannedHours": 141,
+      "trackedHours": 112,
+      "completedProjects": 2,
+      "completedNonProject": 5
+    }
+  ]
+}
