@@ -5,15 +5,17 @@ import {
   BarChart2,
   Bookmark,
   Calendar as CalendarIcon,
-  Check,
   FileCheck,
   LayoutGrid,
   RotateCcw,
+  ShieldCheck,
   SlidersHorizontal,
   X,
   Zap,
 } from 'lucide-react';
 import { useBottomSheetMotion } from '../../hooks/useBottomSheetMotion';
+import { SplitFilterButton } from '../ui/SplitFilterButton';
+import { ToggleSwitch } from '../ui/ToggleSwitch';
 import { ACTION_BTN_PRIMARY, ACTION_BTN_SECONDARY } from '../../constants/buttonStyles';
 import { playUiMotionSound } from '../../utils/uiMotionSound';
 
@@ -173,9 +175,12 @@ export const OverviewBlockManagerModal: React.FC<OverviewBlockManagerModalProps>
 
   if (!open || typeof document === 'undefined') return null;
 
-  const activeRoleVisibleCount = OVERVIEW_BLOCK_ITEMS.filter(
-    (item) => blockRoles[item.id]?.[activeRole]
-  ).length;
+  const getRoleVisibleCount = (role: ServolutionViewerRole) =>
+    OVERVIEW_BLOCK_ITEMS.filter((item) => blockRoles[item.id]?.[role]).length;
+
+  const activeRoleVisibleCount = getRoleVisibleCount(activeRole);
+  const activeRoleMeta =
+    SERVOLUTION_ROLES.find((r) => r.id === activeRole) || SERVOLUTION_ROLES[0];
 
   return createPortal(
     <div
@@ -189,7 +194,7 @@ export const OverviewBlockManagerModal: React.FC<OverviewBlockManagerModalProps>
         ref={setSheetElement}
         {...sheetGestureProps}
         onClick={(e) => e.stopPropagation()}
-        className="w-full sm:max-w-[540px] max-h-[88dvh] bg-white dark:bg-[#15181E] rounded-t-[28px] sm:rounded-3xl border border-black/[0.12] dark:border-white/[0.12] shadow-[0_24px_60px_-14px_rgba(15,23,42,0.32)] dark:shadow-[0_24px_64px_-14px_rgba(0,0,0,0.78)] flex flex-col overflow-hidden animate-bottom-sheet sm:animate-modal-sheet"
+        className="w-full sm:max-w-[520px] max-h-[88dvh] bg-white dark:bg-[#15181E] rounded-t-[28px] sm:rounded-3xl border border-black/[0.12] dark:border-white/[0.12] shadow-[0_24px_60px_-14px_rgba(15,23,42,0.32)] dark:shadow-[0_24px_64px_-14px_rgba(0,0,0,0.78)] flex flex-col overflow-hidden animate-bottom-sheet sm:animate-modal-sheet"
       >
         {/* Mobile Sheet Handle */}
         <div
@@ -210,7 +215,7 @@ export const OverviewBlockManagerModal: React.FC<OverviewBlockManagerModalProps>
                 Kelola Blok Overview
               </h2>
               <p className="text-[12px] text-[#646772] dark:text-gray-400 mt-0.5">
-                Pilih blok mana yang tampil untuk masing-masing peran di Servolution.
+                Pilih peran lalu atur blok Overview yang ingin ditampilkan.
               </p>
             </div>
           </div>
@@ -225,50 +230,58 @@ export const OverviewBlockManagerModal: React.FC<OverviewBlockManagerModalProps>
           </button>
         </div>
 
-        {/* Active Role Preview Switcher */}
-        <div className="px-5 py-3 bg-[#FAFBFD] dark:bg-[#121418] border-b border-black/[0.07] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-2.5 shrink-0">
-          <div className="text-[11.5px] font-medium text-[#646772] dark:text-gray-400">
-            Pratinjau peran aktif{' '}
-            <span className="font-semibold text-[#1C1D21] dark:text-gray-200 tabular-nums">
-              ({activeRoleVisibleCount}/{OVERVIEW_BLOCK_ITEMS.length} blok)
-            </span>
-          </div>
-          <div className="inline-flex items-center gap-1 p-0.5 rounded-full bg-white dark:bg-[#1B1E24] border border-black/[0.08] dark:border-white/[0.10]">
-            {SERVOLUTION_ROLES.map((role) => {
-              const isSelected = activeRole === role.id;
-              return (
-                <button
-                  key={role.id}
-                  type="button"
-                  onClick={() => {
-                    playUiMotionSound('tick');
-                    onChangeActiveRole(role.id);
-                  }}
-                  className={`px-2.5 py-1 rounded-full text-[11.5px] font-semibold transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#ee2e65] text-white shadow-2xs'
-                      : 'text-[#646772] dark:text-gray-400 hover:text-[#1C1D21] dark:hover:text-white'
-                  }`}
-                >
-                  {role.shortLabel}
-                </button>
-              );
-            })}
-          </div>
+        {/* Role Picker (SplitFilterButton) */}
+        <div className="px-5 py-3.5 bg-[#FAFBFD] dark:bg-[#121418] border-b border-black/[0.07] dark:border-white/[0.08] flex flex-wrap items-center justify-between gap-3 shrink-0">
+          <SplitFilterButton
+            value={activeRole}
+            onChange={(val) => onChangeActiveRole(val as ServolutionViewerRole)}
+            prefix="Peran"
+            icon={ShieldCheck}
+            variant="primary"
+            align="left"
+            ariaLabel="Pilih peran untuk mengatur blok Overview"
+            options={SERVOLUTION_ROLES.map((role) => ({
+              value: role.id,
+              label: role.label,
+              mobileLabel: role.shortLabel,
+              badge: getRoleVisibleCount(role.id),
+            }))}
+          />
+
+          <span className="text-[12px] font-medium text-[#646772] dark:text-gray-400 tabular-nums">
+            <span className="font-semibold text-[#1C1D21] dark:text-gray-200">
+              {activeRoleVisibleCount}/{OVERVIEW_BLOCK_ITEMS.length}
+            </span>{' '}
+            blok aktif untuk {activeRoleMeta.shortLabel}
+          </span>
         </div>
 
-        {/* Scrollable Block Matrix */}
+        {/* Scrollable Block List with Switch per Block for the Selected Role */}
         <div className="flex-1 min-h-0 overflow-y-auto px-5 py-4 space-y-2.5 overscroll-contain">
           {OVERVIEW_BLOCK_ITEMS.map((block) => {
             const Icon = block.icon;
-            const roleState = blockRoles[block.id];
+            const enabled = Boolean(blockRoles[block.id]?.[activeRole]);
             return (
               <div
                 key={block.id}
-                className="rounded-2xl border border-black/[0.09] dark:border-white/[0.09] bg-white dark:bg-[#181B21] p-3.5 space-y-3"
+                onClick={() => {
+                  playUiMotionSound(enabled ? 'tick' : 'pop');
+                  onToggleBlockRole(block.id, activeRole);
+                }}
+                className={`rounded-2xl border p-3.5 flex items-center justify-between gap-3.5 transition-colors cursor-pointer ${
+                  enabled
+                    ? 'border-[#FBC2D4]/80 dark:border-[#ee2e65]/35 bg-white dark:bg-[#181B21]'
+                    : 'border-black/[0.08] dark:border-white/[0.08] bg-[#FAFBFD] dark:bg-[#14171D]'
+                }`}
               >
-                <div className="flex items-start gap-2.5 min-w-0">
-                  <span className="w-8 h-8 rounded-xl bg-[#F4F5F8] dark:bg-white/[0.06] text-[#1C1D21] dark:text-gray-200 flex items-center justify-center shrink-0 mt-0.5">
+                <div className="flex items-start gap-3 min-w-0 flex-1">
+                  <span
+                    className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 transition-colors ${
+                      enabled
+                        ? 'bg-[#FEF1F5] dark:bg-[#ee2e65]/15 text-[#9D113C] dark:text-[#fbc2d4]'
+                        : 'bg-[#EFEFF4] dark:bg-white/[0.06] text-[#646772] dark:text-gray-400'
+                    }`}
+                  >
                     <Icon className="w-4 h-4" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -281,39 +294,14 @@ export const OverviewBlockManagerModal: React.FC<OverviewBlockManagerModalProps>
                   </div>
                 </div>
 
-                {/* Role Visibility Toggles */}
-                <div className="grid grid-cols-3 gap-2">
-                  {SERVOLUTION_ROLES.map((role) => {
-                    const enabled = Boolean(roleState?.[role.id]);
-                    const isCurrentPreview = activeRole === role.id;
-                    return (
-                      <button
-                        key={role.id}
-                        type="button"
-                        aria-pressed={enabled}
-                        onClick={() => {
-                          playUiMotionSound('tick');
-                          onToggleBlockRole(block.id, role.id);
-                        }}
-                        className={`min-h-[36px] px-2.5 py-1.5 rounded-xl border text-[12px] font-semibold inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-                          enabled
-                            ? 'bg-[#FEF1F5] dark:bg-[#ee2e65]/20 border-[#FBC2D4] dark:border-[#ee2e65]/45 text-[#9D113C] dark:text-[#fbc2d4]'
-                            : 'bg-[#FAFBFD] dark:bg-[#121418] border-black/[0.08] dark:border-white/[0.08] text-[#8A8D98] dark:text-gray-500 hover:text-[#1C1D21] dark:hover:text-gray-300'
-                        } ${isCurrentPreview ? 'ring-1 ring-[#ee2e65]/30' : ''}`}
-                      >
-                        <span
-                          className={`w-4 h-4 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                            enabled
-                              ? 'bg-[#ee2e65] text-white'
-                              : 'border border-black/[0.18] dark:border-white/[0.20] bg-transparent'
-                          }`}
-                        >
-                          {enabled && <Check className="w-2.5 h-2.5 stroke-[3px]" />}
-                        </span>
-                        <span className="truncate">{role.shortLabel}</span>
-                      </button>
-                    );
-                  })}
+                <div onClick={(e) => e.stopPropagation()} className="shrink-0">
+                  <ToggleSwitch
+                    checked={enabled}
+                    onChange={() => onToggleBlockRole(block.id, activeRole)}
+                    ariaLabel={`Tampilkan ${block.label} untuk ${activeRoleMeta.label}`}
+                    color="primary"
+                    size="md"
+                  />
                 </div>
               </div>
             );

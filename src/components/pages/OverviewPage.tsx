@@ -33,7 +33,6 @@ import { InfoPopover } from '../ui/InfoPopover';
 import {
   OverviewBlockManagerModal,
   OVERVIEW_BLOCK_ITEMS,
-  SERVOLUTION_ROLES,
   cloneDefaultOverviewBlockRoles,
   loadOverviewBlockRoles,
   saveOverviewBlockRoles,
@@ -525,31 +524,8 @@ export const OverviewPage: React.FC = () => {
 
   return (
     <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6">
-      {/* Top Role Preview & Kelola Blok Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#F4F5F8] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.08]">
-          {SERVOLUTION_ROLES.map((role) => {
-            const isSelected = materialViewerRole === role.id;
-            return (
-              <button
-                key={role.id}
-                type="button"
-                onClick={() => {
-                  playUiMotionSound('tick');
-                  setMaterialViewerRole(role.id);
-                }}
-                className={`px-3 py-1.5 rounded-full text-[12px] transition-colors cursor-pointer whitespace-nowrap ${
-                  isSelected
-                    ? 'bg-white dark:bg-[#1E222B] text-[#1C1D21] dark:text-white font-semibold shadow-2xs'
-                    : 'text-[#6E717A] dark:text-gray-400 hover:text-[#1C1D21] dark:hover:text-gray-200 font-medium'
-                }`}
-              >
-                {role.shortLabel}
-              </button>
-            );
-          })}
-        </div>
-
+      {/* Kelola Blok Trigger Bar */}
+      <div className="flex items-center justify-end">
         <button
           type="button"
           onClick={() => {
