@@ -99,11 +99,8 @@ const pageVariants = {
     scale: 1,
     filter: 'blur(0px)',
     transition: {
-      x: { type: 'spring' as const, stiffness: 420, damping: 28, mass: 0.8 },
-      y: { type: 'spring' as const, stiffness: 420, damping: 28, mass: 0.8 },
-      scale: { type: 'spring' as const, stiffness: 420, damping: 26, mass: 0.8 },
-      opacity: { duration: 0.18, ease: EASE_OUT },
-      filter: { duration: 0.2, ease: EASE_OUT },
+      duration: 0.1,
+      ease: EASE_OUT,
     },
   },
   exit: ({ direction, isMobile }: TransitionCustom) =>
@@ -113,13 +110,11 @@ const pageVariants = {
           x: direction * -18,
           y: 0,
           scale: 0.95,
-          filter: 'blur(2px)',
+          filter: 'blur(4px)',
           pointerEvents: 'none' as const,
           transition: {
-            x: { duration: 0.18, ease: EASE_OUT },
-            scale: { duration: 0.18, ease: EASE_OUT },
-            opacity: { duration: 0.15, ease: EASE_OUT },
-            filter: { duration: 0.15, ease: EASE_OUT },
+            duration: 0.05,
+            ease: EASE_OUT,
           },
         }
       : {
@@ -127,13 +122,11 @@ const pageVariants = {
           x: 0,
           y: direction * -10,
           scale: 0.95,
-          filter: 'blur(2px)',
+          filter: 'blur(4px)',
           pointerEvents: 'none' as const,
           transition: {
-            y: { duration: 0.18, ease: EASE_OUT },
-            scale: { duration: 0.18, ease: EASE_OUT },
-            opacity: { duration: 0.15, ease: EASE_OUT },
-            filter: { duration: 0.15, ease: EASE_OUT },
+            duration: 0.05,
+            ease: EASE_OUT,
           },
         },
 };

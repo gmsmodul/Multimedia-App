@@ -77,20 +77,19 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
 
   return (
     <div
-      className={`w-full max-w-[348px] p-[10px] rounded-[42px] transition-colors duration-200 ${
+      className={`w-full max-w-[236px] sm:max-w-[348px] p-[7px] sm:p-[10px] rounded-[30px] sm:rounded-[42px] transition-colors duration-200 ${
         bezel === 'dark'
           ? 'bg-[#1E1F23] ring-1 ring-white/[0.10] shadow-[0_24px_60px_-16px_rgba(0,0,0,0.42)]'
           : 'bg-[#ECEFF5] ring-1 ring-black/[0.08] shadow-[0_24px_56px_-18px_rgba(15,23,42,0.16)]'
       } ${className}`}
     >
       <div
-        style={{ clipPath: 'inset(0 round 32px)' }}
-        className="relative w-full aspect-[3/4.65] rounded-[32px] overflow-hidden isolate bg-[#B8BEC6] select-none"
+        className="relative w-full aspect-[3/4.15] sm:aspect-[3/4.65] rounded-[23px] sm:rounded-[32px] [clip-path:inset(0_round_23px)] sm:[clip-path:inset(0_round_32px)] overflow-hidden isolate bg-[#B8BEC6] select-none"
       >
         {/* Full-bleed Portrait Image */}
         {imgError ? (
           <div className="w-full h-full bg-gradient-to-br from-[#CFD5DF] to-[#8C95A6] flex items-center justify-center">
-            <span className="text-5xl font-bold text-white/90 tracking-tight">{initials}</span>
+            <span className="text-4xl sm:text-5xl font-bold text-white/90 tracking-tight">{initials}</span>
           </div>
         ) : (
           <>
@@ -110,7 +109,7 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
                 WebkitMaskImage:
                   'linear-gradient(to bottom, transparent 38%, rgba(0,0,0,0.45) 58%, rgba(0,0,0,0.92) 76%, black 100%)',
               }}
-              className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-[32px]"
+              className="pointer-events-none absolute inset-0 z-10 overflow-hidden rounded-[23px] sm:rounded-[32px]"
             >
               <img
                 src={avatarSrc}
@@ -126,13 +125,13 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
         {/* Soft Mist Contrast Scrim */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] z-10 rounded-b-[32px] bg-gradient-to-t from-[#1A1A1E]/76 via-[#333238]/38 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] z-10 rounded-b-[23px] sm:rounded-b-[32px] bg-gradient-to-t from-[#1A1A1E]/76 via-[#333238]/38 to-transparent"
         />
 
         {/* Subtle Inner Edge Highlight */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 rounded-[32px] ring-1 ring-inset ring-white/25 z-20"
+          className="pointer-events-none absolute inset-0 rounded-[23px] sm:rounded-[32px] ring-1 ring-inset ring-white/25 z-20"
         />
 
         {/* Hidden photo input when Change triggers avatar upload */}
@@ -147,36 +146,36 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
         )}
 
         {/* Foreground Content Overlay: Name, Email, Single Highest Role + Change CTA */}
-        <div className="absolute inset-x-0 bottom-0 z-20 px-6 pb-6 pt-10 flex flex-col gap-5">
+        <div className="absolute inset-x-0 bottom-0 z-20 px-4 pb-4 pt-8 sm:px-6 sm:pb-6 sm:pt-10 flex flex-col gap-3 sm:gap-5">
           <div className="min-w-0">
-            <div className="flex items-center gap-2 min-w-0">
-              <h3 className="text-[26px] font-bold tracking-[-0.02em] text-white leading-tight truncate drop-shadow-[0_1px_8px_rgba(0,0,0,0.18)]">
+            <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
+              <h3 className="text-[19px] sm:text-[26px] font-bold tracking-[-0.02em] text-white leading-tight truncate drop-shadow-[0_1px_8px_rgba(0,0,0,0.18)]">
                 {name}
               </h3>
               {verified && (
-                <VerifiedSealIcon className="w-[24px] h-[24px] shrink-0 drop-shadow-[0_1px_6px_rgba(0,0,0,0.18)]" />
+                <VerifiedSealIcon className="w-[18px] h-[18px] sm:w-[24px] sm:h-[24px] shrink-0 drop-shadow-[0_1px_6px_rgba(0,0,0,0.18)]" />
               )}
             </div>
-            <p className="mt-1.5 text-[14.5px] leading-snug text-white/85 font-normal truncate drop-shadow-[0_1px_4px_rgba(0,0,0,0.18)]">
+            <p className="mt-1 sm:mt-1.5 text-[12px] sm:text-[14.5px] leading-snug text-white/85 font-normal truncate drop-shadow-[0_1px_4px_rgba(0,0,0,0.18)]">
               {email}
             </p>
           </div>
 
-          <div className="flex items-center justify-between gap-3 pt-0.5">
+          <div className="flex items-center justify-between gap-2 sm:gap-3 pt-0.5">
             <div
-              className="inline-flex items-center gap-2 min-w-0 text-[15px] font-semibold text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.18)]"
+              className="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 text-[12.5px] sm:text-[15px] font-semibold text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.18)]"
               title={`Role tertinggi: ${highestRole}`}
             >
-              <ShieldCheck className="w-[18px] h-[18px] text-white/90 shrink-0 stroke-[1.9]" />
+              <ShieldCheck className="w-[15px] h-[15px] sm:w-[18px] sm:h-[18px] text-white/90 shrink-0 stroke-[1.9]" />
               <span className="truncate">{highestRole}</span>
             </div>
 
             <button
               type="button"
               onClick={handleChangeButtonClick}
-              className="rounded-full px-5 py-2.5 text-[14.5px] font-semibold inline-flex items-center gap-1.5 bg-white/92 hover:bg-white text-[#151619] transition-all duration-200 active:scale-[0.97] cursor-pointer shrink-0 shadow-[0_6px_18px_rgba(0,0,0,0.16)]"
+              className="rounded-full px-3.5 py-1.5 sm:px-5 sm:py-2.5 text-[12px] sm:text-[14.5px] font-semibold inline-flex items-center gap-1.5 bg-white/92 hover:bg-white text-[#151619] transition-all duration-200 active:scale-[0.97] cursor-pointer shrink-0 shadow-[0_6px_18px_rgba(0,0,0,0.16)]"
             >
-              <Camera className="w-4 h-4 stroke-[2]" />
+              <Camera className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2]" />
               <span>Change</span>
             </button>
           </div>

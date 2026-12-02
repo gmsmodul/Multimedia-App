@@ -627,10 +627,10 @@ export const Header: React.FC = () => {
                 type="button"
                 onClick={openProfile}
                 key={`mobile-header-welcome-${activeWorkspace}`}
-                initial={{ opacity: 0, x: direction * 14 }}
+                initial={{ opacity: 0, x: direction * 10 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: direction * -12 }}
-                transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+                exit={{ opacity: 0, x: direction * -8 }}
+                transition={{ duration: 0.1, ease: [0.23, 1, 0.32, 1] }}
                 className="flex items-center gap-3.5 min-w-0 w-full text-left cursor-pointer"
               >
                 <img
@@ -650,10 +650,10 @@ export const Header: React.FC = () => {
             ) : (
               <motion.div
                 key={`mobile-header-${headerCrumbKey}`}
-                initial={{ opacity: 0, x: direction * 14 }}
+                initial={{ opacity: 0, x: direction * 10 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: direction * -12 }}
-                transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+                exit={{ opacity: 0, x: direction * -8 }}
+                transition={{ duration: 0.1, ease: [0.23, 1, 0.32, 1] }}
                 className="flex items-center gap-2 min-w-0 w-full"
               >
                 <CurrentPageIcon className={`w-[18px] h-[18px] shrink-0 ${currentMeta.iconClass || 'text-[#1C1D21] dark:text-[#F3F4F6]'}`} />
@@ -680,10 +680,10 @@ export const Header: React.FC = () => {
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.div
                 key={`desktop-crumb-${headerCrumbKey}`}
-                initial={{ opacity: 0, y: direction * 8 }}
+                initial={{ opacity: 0, y: direction * 6 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: direction * -8 }}
-                transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+                exit={{ opacity: 0, y: direction * -6 }}
+                transition={{ duration: 0.1, ease: [0.23, 1, 0.32, 1] }}
                 className="flex items-center gap-1.5 font-semibold text-[#1C1D21] dark:text-[#F3F4F6] min-w-0"
               >
                 <CurrentPageIcon className={`w-4 h-4 shrink-0 ${currentMeta.iconClass || 'text-[#1C1D21] dark:text-[#F3F4F6]'}`} />

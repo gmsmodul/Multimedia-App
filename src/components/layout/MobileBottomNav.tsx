@@ -13,12 +13,9 @@ import {
   BarChart2,
   FileText,
   Layers,
-  Bell,
-  Plus,
   ArrowLeft,
   X,
   ChevronRight,
-  CheckCheck,
   GraduationCap,
   Zap,
   Settings,
@@ -30,12 +27,13 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { PageId } from '../../types';
-import { PASTEL_THEMES } from '../../constants/theme';
 import { HOME_SIDEBAR_GROUPS, WORKSPACES_REGISTRY } from '../../constants/workspaces';
 import { useBottomSheetMotion } from '../../hooks/useBottomSheetMotion';
 import { playUiMotionSound } from '../../utils/uiMotionSound';
 import { useWorkspace as useEditingProject } from '../../editingProject/context/WorkspaceContext';
 import { ACCESS_ROLE_META } from '../../editingProject/constants/theme';
+
+const POPUP_VISIBLE_ITEMS = 10;
 
 export const MobileBottomNav: React.FC = () => {
   const {
@@ -47,9 +45,6 @@ export const MobileBottomNav: React.FC = () => {
     activePage,
     setActivePage,
     unreadNotifCount,
-    notifications,
-    handleMarkAllRead,
-    handleNotificationClick,
     materialsList,
     studentsDirectory,
     trainersDirectory,
@@ -61,19 +56,13 @@ export const MobileBottomNav: React.FC = () => {
     setSelectedTrainerDrawer,
     setSelectedMaterial,
     setActiveTakeAssignment,
-    setIsNewPlanModalOpen,
-    setIsNewAssignmentOpen,
-    setIsAddExamOpen,
-    setIsUploadMaterialOpen,
-    setIsAddStudentOpen,
   } = useApp();
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuClosing, setMenuClosing] = useState(false);
-  const [menuSubview, setMenuSubview] = useState<'nav' | 'notifications' | 'quickCreate'>('nav');
-  const [mobileNotifFilter, setMobileNotifFilter] = useState<'All' | 'Unread' | 'Reminders'>('All');
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [popupMaxHeight, setPopupMaxHeight] = useState<number | undefined>(undefined);
 
   const {
     workspace: editingWorkspace,
@@ -99,6 +88,7 @@ export const MobileBottomNav: React.FC = () => {
   }, [editingWorkspace]);
 
   const menuCloseTimerRef = useRef<number | null>(null);
+  const menuScrollRef = useRef<HTMLDivElement>(null);
   const pillBarRef = useRef<HTMLDivElement>(null);
   const slotRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -198,10 +188,9 @@ export const MobileBottomNav: React.FC = () => {
   const primaryIds = new Set(primarySlots.map((s) => s.id));
   const editingPrimaryIds = new Set(editingPrimarySlots.map((s) => s.id));
   const popupModules = allModules.filter((m) => !primaryIds.has(m.id));
-  const editingOverflowItems =
-    WORKSPACES_REGISTRY['editing-project'].sidebarItems.filter(
-      (item) => !editingPrimaryIds.has(item.id)
-    );
+  const editingOverflowItems = WORKSPACES_REGISTRY['editing-project'].sidebarItems.filter(
+    (item) => !editingPrimaryIds.has(item.id)
+  );
 
   const normalizedEditingPage = activeModulePage === 'main' ? 'overview' : activeModulePage;
 
@@ -263,12 +252,32 @@ export const MobileBottomNav: React.FC = () => {
     };
   }, [activeSlotIndex, activePage, activeWorkspace, activeModulePage, menuOpen]);
 
-  // Reset subview whenever menu opens/closes
-  useEffect(() => {
+  // If popup menu has > 10 items, cap scroll viewport height at 10 items + half of the 11th item's text
+  useLayoutEffect(() => {
     if (!menuOpen) {
-      setMenuSubview('nav');
+      setPopupMaxHeight(undefined);
+      return;
     }
-  }, [menuOpen]);
+    const container = menuScrollRef.current;
+    if (!container) return;
+
+    const measure = () => {
+      const items = Array.from(
+        container.querySelectorAll<HTMLElement>('[data-popup-menu-item="true"]')
+      );
+      if (items.length <= POPUP_VISIBLE_ITEMS) {
+        setPopupMaxHeight(undefined);
+        return;
+      }
+      const peekItem = items[POPUP_VISIBLE_ITEMS];
+      setPopupMaxHeight(Math.round(peekItem.offsetTop + peekItem.offsetHeight * 0.5));
+    };
+
+    measure();
+    const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    ro?.observe(container);
+    return () => ro?.disconnect();
+  }, [menuOpen, activeWorkspace, editingWorkspace?.crew.length]);
 
   // Auto-focus search input when search sheet opens
   useEffect(() => {
@@ -292,14 +301,6 @@ export const MobileBottomNav: React.FC = () => {
     setActivePage(id);
     closeMenuSmoothly();
   };
-
-  const quickCreateActions = [
-    { label: 'New Lesson Plan', action: () => setIsNewPlanModalOpen(true) },
-    { label: 'Create Assignment', action: () => setIsNewAssignmentOpen(true) },
-    { label: 'Schedule New Exam', action: () => setIsAddExamOpen(true) },
-    { label: 'Upload Material', action: () => setIsUploadMaterialOpen(true) },
-    { label: 'Enroll Student', action: () => setIsAddStudentOpen(true) },
-  ];
 
   // Quick search results across modules, assignments, schedules, exams, trainers, students, materials, and live quizzes
   const searchResults = useMemo(() => {
@@ -442,11 +443,15 @@ export const MobileBottomNav: React.FC = () => {
               onClick={(e) => e.stopPropagation()}
               className={`${
                 menuClosing ? 'animate-menu-fold-down' : 'animate-menu-fold-up'
-              } pointer-events-auto w-[min(272px,100%)] max-h-[calc(100vh-92px)] bg-white dark:bg-[#15181E] rounded-[24px] shadow-[0_20px_48px_-12px_rgba(15,23,42,0.28)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.75)] border border-black/[0.14] dark:border-white/[0.12] flex flex-col overflow-hidden`}
+              } pointer-events-auto w-[min(272px,100%)] max-h-[calc(100vh-92px)] bg-white dark:bg-[#15181E] rounded-[24px] shadow-[0_20px_48px_-12px_rgba(15,23,42,0.28)] dark:shadow-[0_24px_60px_-12px_rgba(0,0,0,0.75)] border border-black/[0.14] dark:border-white/[0.12] pt-3 flex flex-col overflow-hidden`}
             >
-              {/* Subview: Main Navigation List */}
-              {menuSubview === 'nav' && activeWorkspace === 'home' && (
-                <div className="overflow-y-auto p-2 space-y-2.5 overscroll-contain">
+              {/* Main Navigation List (> 10 items scrolls while peeking half of the 11th item's text) */}
+              {activeWorkspace === 'home' && (
+                <div
+                  ref={menuScrollRef}
+                  style={popupMaxHeight ? { maxHeight: `${popupMaxHeight}px` } : undefined}
+                  className="relative flex-1 min-h-0 overflow-y-auto px-2 pt-0.5 pb-2 space-y-2.5 overscroll-contain"
+                >
                   {HOME_SIDEBAR_GROUPS.map((group) => (
                     <div key={group.id} className="space-y-0.5">
                       <div className="px-3 pt-1 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#8A8D98]">
@@ -460,6 +465,7 @@ export const MobileBottomNav: React.FC = () => {
                           <button
                             key={item.workspaceId}
                             type="button"
+                            data-popup-menu-item="true"
                             onClick={() => {
                               if (item.workspaceId === 'home') {
                                 setActiveModulePage('main');
@@ -473,12 +479,12 @@ export const MobileBottomNav: React.FC = () => {
                             className={`touch-target-44 w-full flex items-center gap-2.5 px-3 py-2 rounded-full text-left transition-all duration-200 cursor-pointer ${
                               isCurrent
                                 ? 'bg-[#ee2e65] text-white font-semibold shadow-[0_6px_16px_-6px_rgba(238,46,101,0.55)]'
-                                : 'text-[#1C1D21] hover:bg-[#F4F5F8] font-medium'
+                                : 'text-[#1C1D21] dark:text-gray-200 hover:bg-[#F4F5F8] dark:hover:bg-white/[0.06] font-medium'
                             }`}
                           >
                             <Icon
                               className={`w-4 h-4 shrink-0 ${
-                                isCurrent ? 'text-white stroke-[2.2px]' : 'text-[#1C1D21] stroke-[1.8px]'
+                                isCurrent ? 'text-white stroke-[2.2px]' : 'text-[#1C1D21] dark:text-gray-200 stroke-[1.8px]'
                               }`}
                             />
                             <span className="text-[13px] truncate">{item.label}</span>
@@ -487,9 +493,10 @@ export const MobileBottomNav: React.FC = () => {
                       })}
                     </div>
                   ))}
-                  <div className="my-1 border-t border-black/[0.12] mx-2" />
+                  <div className="my-1 border-t border-black/[0.12] dark:border-white/[0.10] mx-2" />
                   <button
                     type="button"
+                    data-popup-menu-item="true"
                     onClick={() => {
                       setActiveModulePage('settings');
                       closeMenuSmoothly();
@@ -497,7 +504,7 @@ export const MobileBottomNav: React.FC = () => {
                     className={`touch-target-44 w-full flex items-center gap-2.5 px-3 py-2 rounded-full text-left transition-all duration-200 cursor-pointer ${
                       activeModulePage === 'settings'
                         ? 'bg-[#ee2e65] text-white font-semibold shadow-[0_6px_16px_-6px_rgba(238,46,101,0.55)]'
-                        : 'text-[#1C1D21] hover:bg-[#F4F5F8] font-medium'
+                        : 'text-[#1C1D21] dark:text-gray-200 hover:bg-[#F4F5F8] dark:hover:bg-white/[0.06] font-medium'
                     }`}
                   >
                     <Settings className="w-4 h-4 shrink-0" />
@@ -506,10 +513,15 @@ export const MobileBottomNav: React.FC = () => {
                 </div>
               )}
 
-              {menuSubview === 'nav' && activeWorkspace === 'servolution' && (
-                <div className="overflow-y-auto p-2 space-y-0.5 overscroll-contain">
+              {activeWorkspace === 'servolution' && (
+                <div
+                  ref={menuScrollRef}
+                  style={popupMaxHeight ? { maxHeight: `${popupMaxHeight}px` } : undefined}
+                  className="relative flex-1 min-h-0 overflow-y-auto px-2 pt-0.5 pb-2 space-y-0.5 overscroll-contain"
+                >
                   <button
                     type="button"
+                    data-popup-menu-item="true"
                     onClick={() => {
                       goBackToHome();
                       closeMenuSmoothly();
@@ -530,17 +542,18 @@ export const MobileBottomNav: React.FC = () => {
                         )}
                         <button
                           type="button"
+                          data-popup-menu-item="true"
                           onClick={() => handleSelectPage(item.id)}
                           className={`touch-target-44 w-full flex items-center justify-between px-3 py-2 rounded-full text-left transition-all duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                             isCurrent
                               ? 'bg-[#ee2e65] text-white font-semibold shadow-[0_6px_16px_-6px_rgba(238,46,101,0.55)]'
-                              : 'text-[#1C1D21] hover:bg-[#F4F5F8] font-medium'
+                              : 'text-[#1C1D21] dark:text-gray-200 hover:bg-[#F4F5F8] dark:hover:bg-white/[0.06] font-medium'
                           }`}
                         >
                           <div className="flex items-center gap-2.5 min-w-0">
                             <Icon
                               className={`w-4 h-4 shrink-0 ${
-                                isCurrent ? 'text-white stroke-[2.2px]' : 'text-[#1C1D21] stroke-[1.8px]'
+                                isCurrent ? 'text-white stroke-[2.2px]' : 'text-[#1C1D21] dark:text-gray-200 stroke-[1.8px]'
                               }`}
                             />
                             <span className="text-[13px] truncate">{item.label}</span>
@@ -558,48 +571,21 @@ export const MobileBottomNav: React.FC = () => {
                             </span>
                           )}
                         </button>
-
-                        {/* Place Notifications & Quick Create rows right after Trainer */}
-                        {item.id === 'trainers' && (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() => setMenuSubview('notifications')}
-                              className="touch-target-44 w-full flex items-center justify-between px-3 py-2 rounded-full text-left text-[#1C1D21] dark:text-gray-200 hover:bg-[#F4F5F8] dark:hover:bg-white/[0.06] font-medium transition-all duration-200 cursor-pointer"
-                            >
-                              <div className="flex items-center gap-2.5 min-w-0">
-                                <Bell className="w-4 h-4 shrink-0 text-[#1C1D21] dark:text-gray-200 stroke-[1.8px]" />
-                                <span className="text-[13px] truncate">Notifications</span>
-                              </div>
-                              {unreadNotifCount > 0 && (
-                                <span className="min-w-[22px] h-[20px] px-1.5 rounded-full bg-[#EF4444] text-white text-[10.5px] font-bold flex items-center justify-center shrink-0">
-                                  {unreadNotifCount}
-                                </span>
-                              )}
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setMenuSubview('quickCreate')}
-                              className="touch-target-44 w-full flex items-center justify-between px-3 py-2 rounded-full text-left text-[#1C1D21] dark:text-gray-200 hover:bg-[#FEF1F5] dark:hover:bg-white/[0.06] hover:text-[#ee2e65] font-medium transition-all duration-200 cursor-pointer"
-                            >
-                              <div className="flex items-center gap-2.5 min-w-0">
-                                <Plus className="w-4 h-4 shrink-0 text-[#ee2e65] stroke-[2px]" />
-                                <span className="text-[13px] truncate">Quick Create</span>
-                              </div>
-                              <ChevronRight className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                            </button>
-                          </>
-                        )}
                       </React.Fragment>
                     );
                   })}
                 </div>
               )}
 
-              {menuSubview === 'nav' && activeWorkspace === 'editing-project' && (
-                <div className="overflow-y-auto p-2 space-y-1 overscroll-contain">
+              {activeWorkspace === 'editing-project' && (
+                <div
+                  ref={menuScrollRef}
+                  style={popupMaxHeight ? { maxHeight: `${popupMaxHeight}px` } : undefined}
+                  className="relative flex-1 min-h-0 overflow-y-auto px-2 pt-0.5 pb-2 space-y-0.5 overscroll-contain"
+                >
                   <button
                     type="button"
+                    data-popup-menu-item="true"
                     onClick={() => {
                       goBackToHome();
                       closeMenuSmoothly();
@@ -621,6 +607,7 @@ export const MobileBottomNav: React.FC = () => {
                       <button
                         key={item.id}
                         type="button"
+                        data-popup-menu-item="true"
                         onClick={() => {
                           setActiveModulePage(item.id);
                           closeMenuSmoothly();
@@ -650,14 +637,14 @@ export const MobileBottomNav: React.FC = () => {
                     );
                   })}
 
-                  {/* Quick Role Switcher in Mobile Drawer */}
+                  {/* Quick Role Switcher in Unified Scrollable Drawer */}
                   {editingWorkspace && editingCurrentCrew && (
                     <>
                       <div className="my-1 border-t border-black/[0.12] dark:border-white/[0.10] mx-2" />
                       <div className="px-3 pt-1 pb-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#8A8D98]">
                         Ganti Peran ({ACCESS_ROLE_META[editingCurrentCrew.accessRole]?.shortLabel})
                       </div>
-                      <div className="space-y-0.5 max-h-36 overflow-y-auto px-0.5">
+                      <div className="space-y-0.5 px-0.5">
                         {editingWorkspace.crew.map((member) => {
                           const selected = member.id === editingCurrentCrewId;
                           const roleMeta = ACCESS_ROLE_META[member.accessRole];
@@ -665,12 +652,13 @@ export const MobileBottomNav: React.FC = () => {
                             <button
                               key={member.id}
                               type="button"
+                              data-popup-menu-item="true"
                               onClick={() => {
                                 playUiMotionSound('tick');
                                 setEditingCurrentCrewId(member.id);
                                 closeMenuSmoothly();
                               }}
-                              className={`w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-left text-xs transition-colors cursor-pointer ${
+                              className={`touch-target-44 w-full flex items-center gap-2 px-2.5 py-1.5 rounded-xl text-left text-xs transition-colors cursor-pointer ${
                                 selected
                                   ? 'bg-[#FEF1F5] dark:bg-[#ee2e65]/20 text-[#9D113C] dark:text-[#fbc2d4] font-semibold'
                                   : 'text-[#1C1D21] dark:text-gray-200 hover:bg-[#F4F5F8] dark:hover:bg-white/[0.06]'
@@ -696,6 +684,7 @@ export const MobileBottomNav: React.FC = () => {
                   <div className="my-1 border-t border-black/[0.12] dark:border-white/[0.10] mx-2" />
                   <button
                     type="button"
+                    data-popup-menu-item="true"
                     onClick={() => {
                       setActiveModulePage('settings');
                       closeMenuSmoothly();
@@ -712,13 +701,17 @@ export const MobileBottomNav: React.FC = () => {
                 </div>
               )}
 
-              {menuSubview === 'nav' &&
-                activeWorkspace !== 'home' &&
+              {activeWorkspace !== 'home' &&
                 activeWorkspace !== 'servolution' &&
                 activeWorkspace !== 'editing-project' && (
-                  <div className="overflow-y-auto p-2 space-y-0.5 overscroll-contain">
+                  <div
+                    ref={menuScrollRef}
+                    style={popupMaxHeight ? { maxHeight: `${popupMaxHeight}px` } : undefined}
+                    className="relative flex-1 min-h-0 overflow-y-auto px-2 pt-0.5 pb-2 space-y-0.5 overscroll-contain"
+                  >
                     <button
                       type="button"
+                      data-popup-menu-item="true"
                       onClick={() => {
                         goBackToHome();
                         closeMenuSmoothly();
@@ -736,6 +729,7 @@ export const MobileBottomNav: React.FC = () => {
                         <button
                           key={item.id}
                           type="button"
+                          data-popup-menu-item="true"
                           onClick={() => {
                             setActiveModulePage(item.id);
                             closeMenuSmoothly();
@@ -743,7 +737,7 @@ export const MobileBottomNav: React.FC = () => {
                           className={`touch-target-44 w-full flex items-center gap-2.5 px-3 py-2 rounded-full text-left transition-all duration-200 cursor-pointer ${
                             isCurrent
                               ? 'bg-[#ee2e65] text-white font-semibold shadow-[0_6px_16px_-6px_rgba(238,46,101,0.55)]'
-                              : 'text-[#1C1D21] hover:bg-[#F4F5F8] font-medium'
+                              : 'text-[#1C1D21] dark:text-gray-200 hover:bg-[#F4F5F8] dark:hover:bg-white/[0.06] font-medium'
                           }`}
                         >
                           <Icon className="w-4 h-4 shrink-0" />
@@ -751,9 +745,10 @@ export const MobileBottomNav: React.FC = () => {
                         </button>
                       );
                     })}
-                    <div className="my-1 border-t border-black/[0.12] mx-2" />
+                    <div className="my-1 border-t border-black/[0.12] dark:border-white/[0.10] mx-2" />
                     <button
                       type="button"
+                      data-popup-menu-item="true"
                       onClick={() => {
                         setActiveModulePage('settings');
                         closeMenuSmoothly();
@@ -761,7 +756,7 @@ export const MobileBottomNav: React.FC = () => {
                       className={`touch-target-44 w-full flex items-center gap-2.5 px-3 py-2 rounded-full text-left transition-all duration-200 cursor-pointer ${
                         activeModulePage === 'settings'
                           ? 'bg-[#ee2e65] text-white font-semibold shadow-[0_6px_16px_-6px_rgba(238,46,101,0.55)]'
-                          : 'text-[#1C1D21] hover:bg-[#F4F5F8] font-medium'
+                          : 'text-[#1C1D21] dark:text-gray-200 hover:bg-[#F4F5F8] dark:hover:bg-white/[0.06] font-medium'
                       }`}
                     >
                       <Settings className="w-4 h-4 shrink-0" />
@@ -769,147 +764,6 @@ export const MobileBottomNav: React.FC = () => {
                     </button>
                   </div>
                 )}
-
-            {/* Subview: Notifications Drawer View */}
-            {menuSubview === 'notifications' && (
-              <div className="overflow-y-auto p-3 space-y-2.5 overscroll-contain">
-                <div className="flex items-center justify-between px-1">
-                  <button
-                    type="button"
-                    onClick={() => setMenuSubview('nav')}
-                    className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1C1D21] hover:text-[#ee2e65] whitespace-nowrap cursor-pointer"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-                    <span className="sm:hidden">Back</span>
-                    <span className="hidden sm:inline">All Modules</span>
-                  </button>
-                  {unreadNotifCount > 0 && (
-                    <button
-                      type="button"
-                      onClick={handleMarkAllRead}
-                      className="inline-flex items-center gap-1 text-[11.5px] font-semibold text-[#ee2e65] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
-                    >
-                      <CheckCheck className="w-3.5 h-3.5 sm:hidden shrink-0" />
-                      <span className="sm:hidden">Read</span>
-                      <span className="hidden sm:inline">Mark all read</span>
-                    </button>
-                  )}
-                </div>
-
-                {/* Filter tabs */}
-                <div className="flex items-center gap-1 bg-gray-100 p-0.5 rounded-lg">
-                  {(['All', 'Unread', 'Reminders'] as const).map((tab) => (
-                    <button
-                      key={tab}
-                      type="button"
-                      onClick={() => setMobileNotifFilter(tab)}
-                      className={`flex-1 py-1 rounded-md text-[11px] font-medium transition-all cursor-pointer ${
-                        mobileNotifFilter === tab
-                          ? 'bg-white text-gray-900 shadow-2xs font-semibold'
-                          : 'text-gray-500 hover:text-gray-900'
-                      }`}
-                    >
-                      {tab}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="space-y-1.5">
-                  {notifications
-                    .filter((n) => {
-                      if (mobileNotifFilter === 'Unread') return n.unread;
-                      if (mobileNotifFilter === 'Reminders') return Boolean(n.isReminder);
-                      return true;
-                    })
-                    .map((notif) => {
-                    const theme = PASTEL_THEMES[notif.theme] || PASTEL_THEMES.periwinkle;
-                    return (
-                      <button
-                        key={notif.id}
-                        type="button"
-                        onClick={() => {
-                          handleNotificationClick(notif);
-                          closeMenuSmoothly();
-                        }}
-                        className={`w-full text-left p-3 rounded-2xl border transition-all flex items-start gap-2.5 cursor-pointer ${
-                          notif.unread
-                            ? `${theme.bg} border-black/[0.05]`
-                            : 'bg-[#FAFBFD] border-black/[0.04] hover:bg-gray-100/70'
-                        }`}
-                      >
-                        <span
-                          className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${
-                            notif.unread ? theme.dot : 'bg-gray-300'
-                          }`}
-                        />
-                        <div className="min-w-0 flex-1">
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-[12.5px] font-semibold text-[#1C1D21] truncate">
-                              {notif.title}
-                            </span>
-                            <span className="text-[10.5px] text-[#8A8D98] shrink-0">
-                              {notif.time}
-                            </span>
-                          </div>
-                          <p className="text-[11.5px] text-[#5A5D67] mt-0.5 line-clamp-2">
-                            {notif.desc}
-                          </p>
-                          {notif.reminderTag && (
-                            <span className="inline-block mt-1.5 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FEF1F5] text-[#9D113C]">
-                              {notif.reminderTag}
-                            </span>
-                          )}
-                        </div>
-                      </button>
-                    );
-                  })}
-                  {notifications.filter((n) => {
-                    if (mobileNotifFilter === 'Unread') return n.unread;
-                    if (mobileNotifFilter === 'Reminders') return Boolean(n.isReminder);
-                    return true;
-                  }).length === 0 && (
-                    <div className="py-8 text-center text-[12px] text-[#8A8D98]">
-                      Tidak ada notifikasi pada filter ini.
-                    </div>
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* Subview: Quick Create Menu triggered by + button */}
-            {menuSubview === 'quickCreate' && (
-              <div className="overflow-y-auto p-3 space-y-1.5 overscroll-contain">
-                <div className="flex items-center justify-between px-1 pb-1">
-                  <button
-                    type="button"
-                    onClick={() => setMenuSubview('nav')}
-                    className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1C1D21] hover:text-[#ee2e65] whitespace-nowrap cursor-pointer"
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
-                    <span className="sm:hidden">Back</span>
-                    <span className="hidden sm:inline">Back to Menu</span>
-                  </button>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A8D98]">
-                    Quick Create
-                  </span>
-                </div>
-
-                {quickCreateActions.map((act) => (
-                  <button
-                    key={act.label}
-                    type="button"
-                    onClick={() => {
-                      closeMenuSmoothly();
-                      act.action();
-                    }}
-                    className="touch-target-44 w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-[#FAFBFD] dark:bg-white/[0.04] hover:bg-[#FEF1F5] dark:hover:bg-[#ee2e65]/15 text-[#1C1D21] dark:text-gray-100 hover:text-[#ee2e65] text-[12.5px] font-semibold border border-black/[0.04] dark:border-white/[0.08] transition-colors cursor-pointer"
-                  >
-                    <span>{act.label}</span>
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
-                ))}
-              </div>
-            )}
             </div>
           </div>
         </div>
